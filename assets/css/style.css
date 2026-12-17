@@ -1,0 +1,157 @@
+body { background: #f5f7fb; }
+.hero { background: linear-gradient(135deg, #e7f0ff, #f8fbff) !important; }
+
+/* Khóa học */
+.course-card .card-img-top { height: 160px; object-fit: cover; }
+.thumb-placeholder { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff;
+    background: linear-gradient(135deg, #4f8cff, #6f5bff); }
+.lesson-content img { max-width: 100%; height: auto; }
+.lesson-content pre { background: #1e1e1e; color: #eee; padding: 1rem; border-radius: .5rem; }
+
+/* Chat */
+.chat-app { height: calc(100vh - 180px); min-height: 450px; overflow: hidden; }
+.chat-sidebar .list-group-item.active small { color: rgba(255,255,255,.8); }
+#messages { background: #f0f2f5; }
+.msg { max-width: 75%; margin-bottom: .6rem; }
+.msg.mine { margin-left: auto; text-align: right; }
+.msg-author { font-size: .75rem; color: #6c757d; margin-bottom: 2px; }
+.msg-bubble { display: inline-block; padding: .45rem .8rem; border-radius: 1rem; background: #fff; text-align: left;
+    word-wrap: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+.msg.mine .msg-bubble { background: #0d6efd; color: #fff; }
+.msg.mine .msg-bubble a { color: #fff; }
+.msg-time { font-size: .7rem; color: #adb5bd; }
+.chat-img { max-width: 220px; max-height: 220px; border-radius: .5rem; display: block; margin-top: 4px; }
+.online-dot { display: inline-block; width: 8px; height: 8px; background: #20c997; border-radius: 50%; margin-left: 4px; }
+
+@media (max-width: 767px) {
+    .chat-app { height: auto; }
+    .chat-sidebar { max-height: 220px; }
+    #messages { height: 55vh; }
+}
+
+/* ===== Toàn màn hình + nền tùy chọn ===== */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+footer { background: rgba(var(--bs-body-bg-rgb), .7); }
+html[data-bg=ocean] body    { background: linear-gradient(135deg, #cfe8ff 0%, #e9f6ff 50%, #c9e4f5 100%) fixed; }
+html[data-bg=sunset] body   { background: linear-gradient(135deg, #ffe3d1 0%, #ffeef0 50%, #f3e3ff 100%) fixed; }
+html[data-bg=forest] body   { background: linear-gradient(135deg, #d9f2e3 0%, #eefaf1 50%, #dcefd2 100%) fixed; }
+html[data-bg=lavender] body { background: linear-gradient(135deg, #e6e0ff 0%, #f6f1ff 50%, #dfe7ff 100%) fixed; }
+html[data-bg=dark] body     { background: #12151c; }
+.bg-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid #adb5bd; vertical-align: middle; margin-right: 8px; }
+.bg-swatch[data-bg-sample=default]  { background: #f5f7fb; }
+.bg-swatch[data-bg-sample=ocean]    { background: #cfe8ff; }
+.bg-swatch[data-bg-sample=sunset]   { background: #ffd9c2; }
+.bg-swatch[data-bg-sample=forest]   { background: #cdebd8; }
+.bg-swatch[data-bg-sample=lavender] { background: #dcd4ff; }
+.bg-swatch[data-bg-sample=dark]     { background: #12151c; }
+#messages { background: var(--bs-tertiary-bg); }
+.msg-bubble { background: var(--bs-body-bg); color: var(--bs-body-color); }
+.msg.mine .msg-bubble { color: #fff; }
+.chat-file { display: inline-flex; align-items: center; gap: 4px; word-break: break-all; }
+
+/* ===== Nút chat nổi ===== */
+.chat-fab { position: fixed; right: 24px; bottom: 24px; width: 58px; height: 58px; border-radius: 50%; background: #0d6efd; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 1030; text-decoration: none; }
+.chat-fab:hover { color: #fff; background: #0b5ed7; }
+.chat-fab .badge { position: absolute; top: -4px; right: -4px; font-size: .72rem; }
+.chat-fab.has-unread { animation: fabPulse 1.6s infinite; }
+@keyframes fabPulse { 0% { box-shadow: 0 0 0 0 rgba(13,110,253,.6); } 70% { box-shadow: 0 0 0 16px rgba(13,110,253,0); } 100% { box-shadow: 0 0 0 0 rgba(13,110,253,0); } }
+.msg-seen { font-size: .7rem; color: #6c757d; }
+
+/* ===== Cuộc gọi ===== */
+.call-tile { position: relative; width: min(46vw, 480px); aspect-ratio: 4 / 3; background: #2b2f36; border-radius: .6rem; overflow: hidden; }
+.call-tile video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.call-tile span { position: absolute; left: 8px; bottom: 6px; color: #fff; background: rgba(0,0,0,.55); padding: 0 8px; border-radius: 4px; font-size: .8rem; }
+
+/* ===== Chọn loại câu hỏi khảo sát (kiểu Microsoft Forms) ===== */
+.kind-card { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border: 1px solid #a9a6f0; border-radius: .5rem;
+    background: #ebeafd; color: #2b2a5c; text-align: left; transition: background .15s, box-shadow .15s; }
+.kind-card:hover, .kind-card.active { background: #dcdafb; border-color: #6f6be8; box-shadow: 0 0 0 2px rgba(111,107,232,.25); }
+.kind-card i { font-size: 1.1rem; color: #5b57d6; }
+html[data-bs-theme=dark] .kind-card { background: #2a2a48; color: #dcdcff; border-color: #5a57b8; }
+
+/* ===== Lịch học ===== */
+table.cal td { height: 104px; width: 14.28%; vertical-align: top; padding: 3px !important; }
+.cal-day { font-weight: 600; font-size: .85rem; text-decoration: none; color: inherit; display: block; }
+.cal-chip { display: block; font-size: .7rem; border-radius: 4px; padding: 0 4px; margin-top: 2px; color: #fff !important; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-today { background: rgba(13,110,253,.08); }
+.cal-today .cal-day { color: #0d6efd; }
+.cal-sel { outline: 2px solid #0d6efd; outline-offset: -2px; }
+.cal-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+
+/* Logo trên navbar */
+.navbar-brand .brand-logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border-radius:10px;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.navbar-brand .brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* ===== Floating chat (góc dưới bên TRÁI - dùng chung HRM + eLearning) ===== */
+.chat-fab {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    right: auto;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 14px rgba(13, 110, 253, .45);
+    z-index: 1050;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+.chat-fab:hover { color: #fff; transform: scale(1.08); box-shadow: 0 6px 18px rgba(13, 110, 253, .55); }
+.chat-fab .badge { position: absolute; top: -4px; right: -4px; font-size: .72rem; }
+.chat-fab.has-unread { animation: fabPulse 1.6s infinite; }
+@keyframes fabPulse {
+    0%, 100% { box-shadow: 0 4px 14px rgba(13, 110, 253, .45); }
+    50% { box-shadow: 0 4px 22px rgba(13, 110, 253, .8); }
+}
+
+/* Course cards & chat from eLearning */
+.course-card .card-img-top { height: 160px; object-fit: cover; }
+.thumb-placeholder { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff;
+    background: linear-gradient(135deg, #4f8cff, #6f5bff); }
+.lesson-content img { max-width: 100%; height: auto; }
+.lesson-content pre { background: #1e1e1e; color: #eee; padding: 1rem; border-radius: .5rem; }
+
+.chat-app { height: calc(100vh - 180px); min-height: 450px; overflow: hidden; }
+.chat-sidebar .list-group-item.active small { color: rgba(255,255,255,.8); }
+#messages { background: #f0f2f5; }
+.msg { max-width: 75%; margin-bottom: .6rem; }
+.msg.mine { margin-left: auto; text-align: right; }
+.msg-author { font-size: .75rem; color: #6c757d; margin-bottom: 2px; }
+.msg-bubble { display: inline-block; padding: .45rem .8rem; border-radius: 1rem; background: #fff; text-align: left;
+    word-wrap: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+.msg.mine .msg-bubble { background: #0d6efd; color: #fff; }
+.msg.mine .msg-bubble a { color: #fff; }
+.msg-time { font-size: .7rem; color: #adb5bd; }
+.chat-img { max-width: 220px; max-height: 220px; border-radius: .5rem; display: block; margin-top: 4px; }
+.online-dot { display: inline-block; width: 8px; height: 8px; background: #20c997; border-radius: 50%; margin-left: 4px; }
+
+@media (max-width: 767px) {
+    .chat-app { height: auto; }
+    .chat-sidebar { max-height: 220px; }
+    #messages { height: 55vh; }
+}
+
+/* ===== PeopleHub brand ===== */
+.navbar-brand .brand-logo {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+    color: #fff !important;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, .35);
+}
+.navbar-brand .brand-logo i {
+    font-size: 1.15rem;
+}
+.navbar-brand span:last-child {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}

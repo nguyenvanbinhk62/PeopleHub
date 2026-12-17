@@ -1,0 +1,16 @@
+<?php
+/**
+ * Sao chép file này thành config/config.local.php rồi sửa cho từng máy chủ.
+ * File config.local.php KHÔNG được commit lên Git (đã có trong .gitignore).
+ */
+
+// Máy dev: bật hiển thị lỗi. Máy chủ thật: để false (hoặc xóa dòng này).
+// define('APP_DEBUG', true);
+
+// Kết nối CSDL bằng user riêng, quyền tối thiểu (không dùng root, không để mật khẩu rỗng)
+// define('DB_USER', 'peoplehub_app');
+// define('DB_PASS', 'mat-khau-dai-ngau-nhien');
+
+// Khi chạy HTTPS công khai
+// define('APP_URL', 'https://hr.congty.vn');
+// define('TRUST_PROXY_HTTPS', true);   // chỉ bật nếu đứng sau reverse proxy đáng tin cậy

@@ -1,0 +1,12 @@
+# PeopleHub — cấu hình Apache mức thư mục gốc (cần AllowOverride All cho thư mục này)
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# Không cho tải file nhạy cảm: file ẩn, SQL, tài liệu, log, bản sao lưu, file cấu hình mẫu...
+<FilesMatch "(?i)(^\.|\.(sql|md|log|bak|old|orig|swp|sh|ini|inc|dist|example|lock|yml|yaml|env)$|~$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
